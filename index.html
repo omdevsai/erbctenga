@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>[Agent Mesh Platform] for [Client Company] · Finance Agentic Mesh — [Systems Integrator] [AI Platform]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#0A2624; --ink-2:#0F2F2C; --ink-3:#143834; --ink-4:#1B423D;
+  --cream:#E8E3D5; --cream-dim:#B9BCAE;
+  --green:#17E88F; --amber:#E8B147; --topaz:#8276FF; --infosys-red:#E1251B;
+  --line:rgba(232,227,213,.14);
+  --line-2:rgba(232,227,213,.08);
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --serif:'Fraunces',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* ---------- Topbar ---------- */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;background:rgba(10,38,36,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--green),#0fb874);display:grid;place-items:center;color:var(--ink);font-weight:700;font-family:var(--serif);font-size:18px}
+.brand b{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:.2px}
+.brand span{color:var(--cream-dim);font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:1px}
+.lockup{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--cream-dim)}
+.lockup .red{color:var(--infosys-red);font-weight:600}
+.lockup .tz{color:var(--topaz);font-weight:600}
+
+/* ---------- Layout ---------- */
+.layout{display:flex;min-height:calc(100vh - 60px)}
+.toc{width:300px;flex-shrink:0;border-right:1px solid var(--line);padding:26px 16px 60px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;background:var(--ink-2)}
+.toc::-webkit-scrollbar{width:7px}.toc::-webkit-scrollbar-thumb{background:var(--ink-4);border-radius:8px}
+.toc-group{margin-bottom:20px}
+.toc-group>.gh{font-family:var(--mono);font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--green);padding:0 12px 8px;display:flex;align-items:center;gap:8px}
+.toc-group.uc1>.gh{color:var(--green)} .toc-group.uc2>.gh{color:var(--amber)} .toc-group.uc3>.gh{color:var(--topaz)}
+.toc-link{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:8px;font-size:13.5px;color:var(--cream-dim);cursor:pointer;transition:.15s;border:1px solid transparent}
+.toc-link:hover{background:var(--ink-3);color:var(--cream)}
+.toc-link.active{background:var(--ink-4);color:var(--cream);border-color:var(--line)}
+.toc-link .n{font-family:var(--mono);font-size:11px;color:var(--green);min-width:22px;padding-top:1px}
+.uc2 .toc-link .n{color:var(--amber)} .uc3 .toc-link .n{color:var(--topaz)}
+.toc-link.active .n{font-weight:600}
+
+/* ---------- Main ---------- */
+main{flex:1;min-width:0;padding:48px 56px 120px;max-width:1160px}
+.panel{display:none;animation:fade .35s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.eyebrow.a{color:var(--amber)} .eyebrow.t{color:var(--topaz)}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
+h1.title{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1.12;letter-spacing:-.5px;margin-bottom:18px;max-width:20ch}
+.lead{font-size:17px;color:var(--cream-dim);max-width:70ch;margin-bottom:30px}
+h2.sec{font-family:var(--serif);font-weight:500;font-size:24px;margin:42px 0 16px;letter-spacing:-.2px}
+h3.sub{font-size:13px;font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--cream-dim);margin:28px 0 12px}
+p.body{color:var(--cream-dim);max-width:74ch;margin-bottom:14px}
+.divider{height:1px;background:var(--line);margin:38px 0}
+
+/* ---------- Generic cards / tiles ---------- */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h4{font-family:var(--serif);font-weight:500;font-size:18px;margin-bottom:8px}
+.card p{font-size:13.5px;color:var(--cream-dim)}
+.tile{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:18px}
+.tile .big{font-family:var(--serif);font-size:30px;font-weight:500;color:var(--green);line-height:1}
+.tile .big.a{color:var(--amber)} .tile .big.t{color:var(--topaz)} .tile .big.c{color:var(--cream)}
+.tile .lbl{font-size:12px;color:var(--cream-dim);margin-top:8px;font-family:var(--mono);letter-spacing:.4px}
+
+/* ---------- Agent cards ([Agent Mesh Platform] Agent Mesh) ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.tab{font-family:var(--mono);font-size:12px;letter-spacing:.6px;text-transform:uppercase;padding:9px 16px;border-radius:9px;border:1px solid var(--line);color:var(--cream-dim);cursor:pointer;transition:.15s;background:transparent}
+.tab:hover{color:var(--cream)}
+.tab.active{background:var(--green);color:var(--ink);border-color:var(--green);font-weight:600}
+.tab.active[data-c="a"]{background:var(--amber);border-color:var(--amber)}
+.tab.active[data-c="t"]{background:var(--topaz);border-color:var(--topaz)}
+.agent-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:1100px){.agent-grid{grid-template-columns:1fr}}
+.agent-panel{display:none}.agent-panel.active{display:block}
+.agent{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative;transition:.18s}
+.agent:hover{border-color:rgba(23,232,143,.4);transform:translateY(-2px)}
+.codename{font-family:var(--mono);font-size:10.5px;letter-spacing:1.4px;color:var(--green);margin-bottom:10px}
+.agent h4{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.15;margin-bottom:10px}
+.status{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.8px;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:12px}
+.status.topaz{background:rgba(130,118,255,.16);color:var(--topaz);border:1px solid rgba(130,118,255,.3)}
+.status.studio{background:rgba(23,232,143,.14);color:var(--green);border:1px solid rgba(23,232,143,.3)}
+.status.embed{background:rgba(232,177,71,.14);color:var(--amber);border:1px solid rgba(232,177,71,.3)}
+.status.llm{background:rgba(232,227,213,.1);color:var(--cream-dim);border:1px solid var(--line)}
+.agent .desc{font-size:13.5px;color:var(--cream-dim);margin-bottom:16px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;border-top:1px solid var(--line);padding-top:14px}
+.meta .k{font-family:var(--mono);font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--cream-dim);margin-bottom:3px}
+.meta .v{font-size:12.5px;color:var(--cream)}
+.meta .v.green{color:var(--green);font-weight:600}
+
+/* ---------- Value levers ---------- */
+.lever{display:grid;grid-template-columns:160px 1fr 1fr;gap:18px;align-items:center;background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.lever .name{font-weight:600;font-size:14px}
+.lever .name small{display:block;color:var(--cream-dim);font-weight:400;font-size:11.5px;margin-top:4px;font-family:var(--mono)}
+.lever .scope .v,.lever .scale .v{font-family:var(--serif);font-size:24px;font-weight:500}
+.lever .scope .v{color:var(--cream)} .lever .scale .v{color:var(--green)}
+.lever .scope .t,.lever .scale .t{font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--cream-dim);margin-bottom:4px}
+.lever .scope small,.lever .scale small{display:block;font-size:11.5px;color:var(--cream-dim);margin-top:5px}
+@media(max-width:900px){.lever{grid-template-columns:1fr}}
+
+/* ---------- Journey / process ---------- */
+.journey{display:flex;gap:8px;overflow-x:auto;padding:6px 0 16px;margin-bottom:8px}
+.jstep{flex:0 0 150px;background:var(--ink-2);border:1px solid var(--line);border-radius:11px;padding:14px;font-size:12px;position:relative}
+.jstep .jh{font-family:var(--mono);font-size:10px;letter-spacing:.6px;color:var(--cream-dim);margin-bottom:7px;text-transform:uppercase}
+.jstep .jt{font-weight:600;font-size:13px;margin-bottom:6px}
+.jstep .jp{color:var(--cream-dim);font-size:11.5px}
+.jstep.fit{border-color:rgba(23,232,143,.45);background:rgba(23,232,143,.06)}
+.jstep.gap{border-color:rgba(130,118,255,.5);background:rgba(130,118,255,.08)}
+.jstep .badge{position:absolute;top:-9px;right:10px;font-family:var(--mono);font-size:8.5px;letter-spacing:.6px;padding:2px 7px;border-radius:10px;text-transform:uppercase}
+.jstep.fit .badge{background:var(--green);color:var(--ink)}
+.jstep.gap .badge{background:var(--topaz);color:#fff}
+.legend{display:flex;gap:20px;font-size:12px;color:var(--cream-dim);margin:14px 0 8px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+
+/* ---------- Event-driven flow ---------- */
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:24px;margin:16px 0}
+.fbox{background:var(--ink-3);border:1px solid var(--line);border-radius:10px;padding:13px 16px;font-size:12.5px;text-align:center;min-width:120px}
+.fbox .ft{font-weight:600;display:block;margin-bottom:3px}
+.fbox .fs{font-family:var(--mono);font-size:9.5px;color:var(--cream-dim);letter-spacing:.5px;text-transform:uppercase}
+.fbox.q{border-color:rgba(232,227,213,.3)}
+.fbox.rule{background:rgba(130,118,255,.12);border-color:rgba(130,118,255,.4)}
+.fbox.aud{background:rgba(23,232,143,.1);border-color:rgba(23,232,143,.4)}
+.fbox.act{background:rgba(232,177,71,.1);border-color:rgba(232,177,71,.4)}
+.fbox.dl{border-style:dashed;color:var(--cream-dim)}
+.farr{color:var(--green);font-size:20px;line-height:1}
+.fcol{display:flex;flex-direction:column;gap:8px}
+
+/* ---------- Architecture stack ---------- */
+.stack{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.layer{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.layer .lh{font-family:var(--mono);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--green);margin-bottom:10px;display:flex;justify-content:space-between}
+.layer .row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:11.5px;background:var(--ink-3);border:1px solid var(--line);border-radius:8px;padding:6px 11px;color:var(--cream)}
+.chip.tz{border-color:rgba(130,118,255,.4);color:var(--topaz)}
+.chip.gr{border-color:rgba(23,232,143,.4);color:var(--green)}
+.chip.am{border-color:rgba(232,177,71,.4);color:var(--amber)}
+.layer.trust{border-color:rgba(232,177,71,.3);background:rgba(232,177,71,.05)}
+.layer.trust .lh{color:var(--amber)}
+
+/* ---------- Model routing ---------- */
+.routing{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+.routing th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--cream-dim);padding:10px 12px;border-bottom:1px solid var(--line)}
+.routing td{padding:12px;border-bottom:1px solid var(--line-2);color:var(--cream-dim);vertical-align:top}
+.routing td:first-child{color:var(--cream);font-weight:500}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:14px;font-weight:600}
+.pill.claude{background:rgba(217,119,87,.16);color:#E0916F;border:1px solid rgba(217,119,87,.35)}
+.pill.gemini{background:rgba(99,143,235,.16);color:#8FB0F0;border:1px solid rgba(99,143,235,.35)}
+.pill.openai{background:rgba(23,232,143,.14);color:var(--green);border:1px solid rgba(23,232,143,.3)}
+.pill.oracle{background:rgba(232,177,71,.14);color:var(--amber);border:1px solid rgba(232,177,71,.3)}
+.pill.llama{background:rgba(232,227,213,.1);color:var(--cream-dim);border:1px solid var(--line)}
+
+/* ---------- Callout ---------- */
+.callout{border-left:3px solid var(--green);background:var(--ink-2);border-radius:0 12px 12px 0;padding:16px 20px;margin:20px 0;font-size:14px}
+.callout.a{border-color:var(--amber)} .callout.t{border-color:var(--topaz)}
+.callout b{color:var(--cream)}
+.bs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.bs .b{font-family:var(--mono);font-size:11px;background:var(--ink-3);border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--cream-dim)}
+ul.clean{list-style:none;margin:10px 0}
+ul.clean li{padding:7px 0 7px 22px;position:relative;color:var(--cream-dim);font-size:13.5px;border-bottom:1px solid var(--line-2)}
+ul.clean li::before{content:"→";position:absolute;left:0;color:var(--green)}
+.foot{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--cream-dim);font-family:var(--mono);letter-spacing:.4px}
+.kpi-row{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 24px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">A</div>
+    <div>
+      <b>[Agent Mesh Platform]</b> <span>· for [Client Company] Finance</span>
+    </div>
+  </div>
+  <div class="lockup">
+    <span class="red">[Systems Integrator]</span> <span class="tz">[AI Platform]</span> · Oracle Fusion Cloud · [Transformation Program]
+  </div>
+</div>
+
+<div class="layout">
+  <!-- ===================== TOC ===================== -->
+  <nav class="toc" id="toc">
+    <div class="toc-group">
+      <div class="gh">Overview</div>
+      <div class="toc-link active" data-target="m1"><span class="n">01</span><span>The Agent Mesh — three flows</span></div>
+    </div>
+    <div class="toc-group uc1">
+      <div class="gh">◆ UC1 · Re-bill &amp; Credit-Bill</div>
+      <div class="toc-link" data-target="m2"><span class="n">02</span><span>Summary · line of business &amp; P&amp;L / BS impact</span></div>
+      <div class="toc-link" data-target="m3"><span class="n">03</span><span>End-to-end process · Oracle fit vs. agent gap</span></div>
+      <div class="toc-link" data-target="m4"><span class="n">04</span><span>Deep dive · agents, entry &amp; exit points</span></div>
+      <div class="toc-link" data-target="m5"><span class="n">05</span><span>Architecture &amp; [AI Platform] model-routing gateway</span></div>
+      <div class="toc-link" data-target="m6"><span class="n">06</span><span>[AI Platform] flow-builder · orchestration</span></div>
+      <div class="toc-link" data-target="m7"><span class="n">07</span><span>Data track · foundation, made agent-ready</span></div>
+    </div>
+    <div class="toc-group uc2">
+      <div class="gh">◆ UC2 · Compliance &amp; Credit-Risk</div>
+      <div class="toc-link" data-target="m8"><span class="n">08</span><span>Summary · line of business &amp; P&amp;L / BS impact</span></div>
+      <div class="toc-link" data-target="m9"><span class="n">09</span><span>End-to-end process · Oracle fit vs. agent gap</span></div>
+      <div class="toc-link" data-target="m10"><span class="n">10</span><span>Deep dive · agents, entry &amp; exit points</span></div>
+      <div class="toc-link" data-target="m11"><span class="n">11</span><span>Architecture &amp; [AI Platform] model-routing gateway</span></div>
+      <div class="toc-link" data-target="m12"><span class="n">12</span><span>[AI Platform] flow-builder · orchestration</span></div>
+      <div class="toc-link" data-target="m13"><span class="n">13</span><span>Data track · foundation, made agent-ready</span></div>
+    </div>
+    <div class="toc-group uc3">
+      <div class="gh">◆ UC3 · Close Delay &amp; Misstatement</div>
+      <div class="toc-link" data-target="m14"><span class="n">14</span><span>Summary · line of business &amp; P&amp;L / BS impact</span></div>
+      <div class="toc-link" data-target="m15"><span class="n">15</span><span>End-to-end process · Oracle fit vs. agent gap</span></div>
+      <div class="toc-link" data-target="m16"><span class="n">16</span><span>Deep dive · agents, entry &amp; exit points</span></div>
+      <div class="toc-link" data-target="m17"><span class="n">17</span><span>Architecture &amp; [AI Platform] model-routing gateway</span></div>
+      <div class="toc-link" data-target="m18"><span class="n">18</span><span>[AI Platform] flow-builder · orchestration</span></div>
+      <div class="toc-link" data-target="m19"><span class="n">19</span><span>Data track · foundation, made agent-ready</span></div>
+    </div>
+  </nav>
+
+  <main>
+  <!-- ============================================================= MENU 1 -->
+  <section class="panel active" id="m1">
+    <div class="eyebrow">Menu 01 · Agent Mesh</div>
+    <h1 class="title">Three agentic flows for [Client Company] Finance, on one mesh</h1>
+    <p class="lead">Built in the [Agent Mesh Platform] Agent-Mesh idiom and the CTO's single-responsibility, event-driven method. Every agent carries a codename, owner, KPI lift, and a platform tag governed by one boundary rule: <b>anything in/out of Oracle ERP Cloud runs on Oracle AI Studio; everything else runs on [Systems Integrator] [AI Platform]</b>, whose model-routing gateway picks Claude, Gemini or OpenAI by lowest token cost.</p>
+
+    <div class="kpi-row">
+      <div class="tile"><div class="big">$40.6B</div><div class="lbl">FY25 revenue</div></div>
+      <div class="tile"><div class="big c">$8,284M</div><div class="lbl">Net receivables · +18% YoY</div></div>
+      <div class="tile"><div class="big a">$26M→$73M</div><div class="lbl">Bad-debt expense · 2.8× (Sch. II)</div></div>
+      <div class="tile"><div class="big t">380,000+</div><div class="lbl">Manual journals / yr · 1,500+ people</div></div>
+    </div>
+
+    <div class="tabs" id="meshTabs">
+      <div class="tab active" data-c="g" data-mesh="mu1">UC1 · Re-bill &amp; Credit-Bill</div>
+      <div class="tab" data-c="a" data-mesh="mu2">UC2 · Compliance &amp; Credit-Risk</div>
+      <div class="tab" data-c="t" data-mesh="mu3">UC3 · Close &amp; Misstatement</div>
+    </div>
+
+    <!-- UC1 mesh -->
+    <div class="agent-panel active" id="mu1">
+      <div class="agent-grid">
+        <div class="agent">
+          <div class="codename">[MESH] · O2C-01</div><h4>CAM Anomaly Agent</h4>
+          <span class="status embed">Oracle Embedded AI · native</span>
+          <div class="desc">Continuously monitors CAM &amp; recovery billing, flags outliers — "this month's CAM is 40% above the 12-month average; root cause: $25k roof repair."</div>
+          <div class="meta">
+            <div><div class="k">Triggers from</div><div class="v">Billing / meter / work-order feeds</div></div>
+            <div><div class="k">Acts in</div><div class="v">Oracle Receivables · Rev Mgmt</div></div>
+            <div><div class="k">KPI lift</div><div class="v green">Errors caught pre-invoice</div></div>
+            <div><div class="k">[Client Company] owner</div><div class="v">BOE Billing Controller</div></div>
+          </div>
+        </div>
+        <div class="agent">
+          <div class="codename">[MESH] · O2C-02</div><h4>Tenant Allocation Agent</h4>
+          <span class="status topaz">[Systems Integrator] [AI Platform] · custom</span>
+          <div class="desc">Calculates each tenant's share from lease terms — 20% → $5,000 for ABC in under a second. Complex finance logic, [AI Platform] finance expertise.</div>
+          <div class="meta">
+            <div><div class="k">Triggers from</div><div class="v">CAM Anomaly Agent</div></div>
+            <div><div class="k">Acts in</div><div class="v">[AI Platform] Fabric → Oracle API</div></div>
+            <div><div class="k">KPI lift</div><div class="v green">Allocation in &lt;1 sec</div></div>
+            <div><div class="k">[Client Company] owner</div><div class="v">Lease Admin Lead</div></div>
+          </div>
+        </div>
+        <div class="agent">
+          <div class="codename">[MESH] · O2C-03</div><h4>Invoice Generation Agent</h4>
+          <span class="status topaz">[Systems Integrator] [AI Platform] · custom</span>
+          <div class="desc">Auto-creates true-up / credit invoices with supporting docs (CAM-1220-ABC) via pre-built Oracle connectors.</div>
+          <div class="meta">
+            <div><div class="k">Triggers from</div><div class="v">Tenant Allocation Agent</div></div>
+            <div><div class="k">Acts in</div><div class="v">Oracle Receivables · Billing</div></div>
+            <div><div class="k">KPI lift</div><div class="v green">Recovers $25k underbilling</div></div>
+            <div><div class="k">[Client Company] owner</div><div class="v">Billing Specialist</div></div>
+          </div>
+        </div>
+        <div class="agent">
+          <div class="codename">[MESH] · O2C-04</div><h4>Client Communication Agent</h4>
+          <span class="status topaz">[Systems Integrator] [AI Platform] · custom</span>
+          <div class="desc">Generates personalised tenant emails explaining corrections — best-in-class NLG, model-agnostic (routes to Claude for tone-sensitive client copy).</div>
+          <div class="meta">
+            <div><div class="k">Triggers from</div><div class="v">Invoice Generation Agent</div></div>
+            <div><div class="k">Acts in</div><div class="v">[AI Platform] → Copilot / email</div></div>
+            <div><div class="k">KPI lift</div><div class="v green">Proactive, dispute-free</div></div>
+            <div><div class="k">[Client Company] owner</div><div class="v">Client Account Mgr</div></div>
+          </div>
+        </div>
+        <div class="agent">
+          <div class="codename">[MESH] · O2C-05</div><h4>Payment Tracking Agent</h4>
+          <span class="status studio">Oracle AI Studio · custom</span>
+          <div class="desc">Monitors payment status, sends staged reminders (Jan 10 / 15 / 18). Simple workflow, fast to build inside Oracle.</div>
+          <div class="meta">
+            <div><div class="k">Triggers from</div><div class="v">Invoice posted in Oracle</div></div>
+            <div><div class="k">Acts in</div><div class="v">Oracle Advanced Collections</div></div>
+            <div><div class="k">KPI lift</div><div class="v green">DSO reduction</div></div>
+            <div><div class="k">[Client Company] owner</div><div class="v">Collections Analyst</div></div>
+          </div>
+        </div>
+        <div class="agent">
+          <div class="codename">[MESH] · O2C-06</div><h4>Cash Application Agent</h4>
+          <span class="status embed">Oracle Embedded AI · native</span>
+          <div class="desc">Auto-matches incoming payments to invoices — applies $5,000 the moment funds land. Standard Oracle capability.</div>
+          <div class="meta">
+            <div><div class="k">Triggers from</div><div class="v">Bank remittance feed</div></div>
+            <div><div class="k">Acts in</div><div class="v">Oracle Receivables</div></div>
+            <div><div class="k">KPI lift</div><div class="v green">Auto-cash match rate ↑</div></div>
+            <div><div class="k">[Client Company] owner</div><div class="v">Cash Apps Lead</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UC2 mesh -->
+    <div class="agent-panel" id="mu2">
+      <div class="agent-grid">
+        <div class="agent"><div class="codename">[MESH] · RSK-01</div><h4>Anomaly Agent</h4><span class="status topaz">[Systems Integrator] [AI Platform] · custom</span><div class="desc">Detects 40% above-normal commission and billing outliers across orders, billing and collections.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Order / billing streams</div></div><div><div class="k">Acts in</div><div class="v">[AI Platform] → Oracle Risk Mgmt</div></div><div><div class="k">KPI lift</div><div class="v green">$500k flagged early</div></div><div><div class="k">[Client Company] owner</div><div class="v">Compliance Lead</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · RSK-02</div><h4>AML Agent</h4><span class="status topaz">[Systems Integrator] [AI Platform] · custom</span><div class="desc">Screens parties against OFAC sanctions and Panama-Papers databases for AML exposure.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Counterparty onboarding</div></div><div><div class="k">Acts in</div><div class="v">[AI Platform] Knowledge AI</div></div><div><div class="k">KPI lift</div><div class="v green">Sanctions hit detected</div></div><div><div class="k">[Client Company] owner</div><div class="v">Financial Crime Officer</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · RSK-03</div><h4>Predictive Default Agent</h4><span class="status topaz">[Systems Integrator] [AI Platform] · custom</span><div class="desc">Predicts 85% default probability from DSO, dispute frequency, credit rating &amp; payment method — the bad-debt early-warning engine.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Customer master (1.3M)</div></div><div><div class="k">Acts in</div><div class="v">[AI Platform] Predictive AI</div></div><div><div class="k">KPI lift</div><div class="v green">Cuts bad-debt expense</div></div><div><div class="k">[Client Company] owner</div><div class="v">Credit Risk Manager</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · RSK-04</div><h4>Risk Scoring Agent</h4><span class="status topaz">[Systems Integrator] [AI Platform] · custom</span><div class="desc">Computes a 78/100 composite risk score per counterparty; updated daily across 1.3M customers / 374k vendors.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Credit bureaus + internal</div></div><div><div class="k">Acts in</div><div class="v">[AI Platform] Fabric</div></div><div><div class="k">KPI lift</div><div class="v green">Risk-based credit limits</div></div><div><div class="k">[Client Company] owner</div><div class="v">Credit Risk Manager</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · RSK-05</div><h4>Entity Match Agent</h4><span class="status topaz">[Systems Integrator] [AI Platform] · custom</span><div class="desc">Resolves fuzzy entities — 60% confidence match against sanctions / adverse-media lists.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">AML Agent</div></div><div><div class="k">Acts in</div><div class="v">[AI Platform] Knowledge AI</div></div><div><div class="k">KPI lift</div><div class="v green">False-negative ↓</div></div><div><div class="k">[Client Company] owner</div><div class="v">Financial Crime Officer</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · RSK-06</div><h4>Transaction Tracing Agent</h4><span class="status topaz">[Systems Integrator] [AI Platform] · custom</span><div class="desc">Traces funding sources (e.g. Cayman Islands) across transaction graphs to expose layered flows.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Risk Scoring Agent</div></div><div><div class="k">Acts in</div><div class="v">[AI Platform] Fabric</div></div><div><div class="k">KPI lift</div><div class="v green">Source of funds clarity</div></div><div><div class="k">[Client Company] owner</div><div class="v">Investigations Lead</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · RSK-07</div><h4>Reporting Agent</h4><span class="status topaz">[Systems Integrator] [AI Platform] · custom</span><div class="desc">Auto-generates SAR filings and compliance reports from pre-built [AI Platform] templates.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Confirmed high-risk case</div></div><div><div class="k">Acts in</div><div class="v">[AI Platform] → FinCEN format</div></div><div><div class="k">KPI lift</div><div class="v green">SAR FIN-2026-12345</div></div><div><div class="k">[Client Company] owner</div><div class="v">Compliance Lead</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · RSK-08</div><h4>Payment Tracking Agent</h4><span class="status studio">Oracle AI Studio · custom</span><div class="desc">Monitors payment status and follow-ups for flagged accounts — Oracle-native workflow.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Risk Scoring Agent</div></div><div><div class="k">Acts in</div><div class="v">Oracle Collections</div></div><div><div class="k">KPI lift</div><div class="v green">Faster intervention</div></div><div><div class="k">[Client Company] owner</div><div class="v">Collections Analyst</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · RSK-09</div><h4>Real-time AML Screening</h4><span class="status embed">Oracle Embedded AI · native</span><div class="desc">Continuous OFAC monitoring on every party, native to Oracle Risk Management.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Every transaction</div></div><div><div class="k">Acts in</div><div class="v">Oracle Risk Management</div></div><div><div class="k">KPI lift</div><div class="v green">Always-on screening</div></div><div><div class="k">[Client Company] owner</div><div class="v">Compliance Lead</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · RSK-10</div><h4>Pattern Recognition</h4><span class="status embed">Oracle Embedded AI · native</span><div class="desc">Identifies fraud and default patterns from historical data, native to Oracle Fusion AI Ops.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Historical fraud cases</div></div><div><div class="k">Acts in</div><div class="v">Oracle Fusion AI Ops</div></div><div><div class="k">KPI lift</div><div class="v green">Default pattern ID</div></div><div><div class="k">[Client Company] owner</div><div class="v">Credit Risk Manager</div></div></div></div>
+      </div>
+    </div>
+
+    <!-- UC3 mesh -->
+    <div class="agent-panel" id="mu3">
+      <div class="agent-grid">
+        <div class="agent"><div class="codename">[MESH] · R2R-01</div><h4>Delay Prediction Agent</h4><span class="status topaz">[Systems Integrator] [AI Platform] · custom</span><div class="desc">Analyses 24 months of close history to predict delays — "Brazil entity, 92% delay risk; escalate to regional controller."</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Close calendar + history</div></div><div><div class="k">Acts in</div><div class="v">[AI Platform] Predictive AI</div></div><div><div class="k">KPI lift</div><div class="v green">On-time SEC filing</div></div><div><div class="k">[Client Company] owner</div><div class="v">Group Controller</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · R2R-02</div><h4>Misstatement Prediction Agent</h4><span class="status topaz">[Systems Integrator] [AI Platform] · custom</span><div class="desc">Flags entries likely to cause misstatement — 87% error probability — focusing QA on high-risk areas.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Sub-ledger postings</div></div><div><div class="k">Acts in</div><div class="v">[AI Platform] Predictive AI</div></div><div><div class="k">KPI lift</div><div class="v green">Zero material misstatements</div></div><div><div class="k">[Client Company] owner</div><div class="v">Technical Accounting</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · R2R-03</div><h4>Intercompany Prediction Agent</h4><span class="status topaz">[Systems Integrator] [AI Platform] · custom</span><div class="desc">Predicts intercompany mismatches before close — $1.8M mismatch, 94% confidence (UK–Brazil 10/12 history).</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Intercompany balances</div></div><div><div class="k">Acts in</div><div class="v">[AI Platform] Fabric</div></div><div><div class="k">KPI lift</div><div class="v green">Resolved pre-close</div></div><div><div class="k">[Client Company] owner</div><div class="v">Consolidations Lead</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · R2R-04</div><h4>Workflow Bottleneck Agent</h4><span class="status topaz">[Systems Integrator] [AI Platform] · custom</span><div class="desc">Audit-log bot that detects approver backlogs ([Approver Name]: 2.3-day avg review) and stuck transitions — the CTO's "Auditor".</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Close task activity logs</div></div><div><div class="k">Acts in</div><div class="v">[AI Platform] Workflow Analytics</div></div><div><div class="k">KPI lift</div><div class="v green">Bottlenecks pre-empted</div></div><div><div class="k">[Client Company] owner</div><div class="v">Close PMO</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · R2R-05</div><h4>Resource Optimization Agent</h4><span class="status topaz">[Systems Integrator] [AI Platform] · custom</span><div class="desc">Predicts peak close workload and recommends staffing so the right people are assigned at the right time.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Close timeline + capacity</div></div><div><div class="k">Acts in</div><div class="v">[AI Platform] Fabric</div></div><div><div class="k">KPI lift</div><div class="v green">No burnout, no overtime</div></div><div><div class="k">[Client Company] owner</div><div class="v">Close PMO</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · R2R-06</div><h4>Action Plan Generator</h4><span class="status topaz">[Systems Integrator] [AI Platform] · custom</span><div class="desc">Turns predictions into plain-English action plans ("Notifier") — routed to OpenAI for fast synthesis.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Prediction agents</div></div><div><div class="k">Acts in</div><div class="v">[AI Platform] → Slack / Teams</div></div><div><div class="k">KPI lift</div><div class="v green">Proactive intervention</div></div><div><div class="k">[Client Company] owner</div><div class="v">Group Controller</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · R2R-07</div><h4>Close Task Automation Agent</h4><span class="status studio">Oracle AI Studio · custom</span><div class="desc">Drives the Oracle close checklist and task automation — native to the ledger.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Close calendar</div></div><div><div class="k">Acts in</div><div class="v">Oracle Close Management</div></div><div><div class="k">KPI lift</div><div class="v green">−3 days to close</div></div><div><div class="k">[Client Company] owner</div><div class="v">Controller</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · R2R-08</div><h4>Journal Approval Agent</h4><span class="status studio">Oracle AI Studio · custom</span><div class="desc">Routes and pre-checks journal approvals inside Oracle GL — reduces the 380k-per-year manual entry load.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Journal submission</div></div><div><div class="k">Acts in</div><div class="v">Oracle General Ledger</div></div><div><div class="k">KPI lift</div><div class="v green">Approval cycle ↓</div></div><div><div class="k">[Client Company] owner</div><div class="v">GL Accounting Lead</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · R2R-09</div><h4>EPM Predictive Analytics</h4><span class="status embed">Oracle Embedded AI · native</span><div class="desc">Historical pattern analysis, trend ID, what-if and benchmarking — native Oracle EPM.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">EPM close data</div></div><div><div class="k">Acts in</div><div class="v">Oracle EPM</div></div><div><div class="k">KPI lift</div><div class="v green">At-risk entities surfaced</div></div><div><div class="k">[Client Company] owner</div><div class="v">FP&amp;A Lead</div></div></div></div>
+        <div class="agent"><div class="codename">[MESH] · R2R-10</div><h4>Fusion AI Ops Monitor</h4><span class="status embed">Oracle Embedded AI · native</span><div class="desc">Real-time progress monitoring, anomaly detection, variance &amp; exception flagging across the close.</div><div class="meta"><div><div class="k">Triggers from</div><div class="v">Live close progress</div></div><div><div class="k">Acts in</div><div class="v">Oracle Fusion AI Ops</div></div><div><div class="k">KPI lift</div><div class="v green">Clean audit opinion</div></div><div><div class="k">[Client Company] owner</div><div class="v">Group Controller</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= UC1 · MENU 2 -->
+  <section class="panel" id="m2">
+    <div class="eyebrow">Menu 02 · UC1 Summary</div>
+    <h1 class="title">Re-bill &amp; Credit-Bill AI — where it lives and what it moves</h1>
+    <p class="lead">Line of business: <b>Building Operations &amp; Experience (BOE) — Property &amp; Facilities Management</b>, [Client Company]'s largest segment at <b>$23.2B</b> revenue, billed on a percentage of monthly rent and pass-through CAM recoveries. This is the densest source of billing error and revenue leakage in the estate.</p>
+
+    <h2 class="sec">Why this is a Balance-Sheet and P&amp;L story</h2>
+    <p class="body">[Client Company]'s net receivables grew to <b>$8,284M, up 18% YoY</b> — faster than the 13.4% revenue growth — while operating cash flow fell to <b>$1,559M</b>, dragged by an <b>$882M</b> use of cash in receivables and prepaids. Every billing error that delays or distorts an invoice extends DSO and ties up working capital. Re-bill &amp; Credit-Bill AI attacks that directly.</p>
+
+    <h3 class="sub">Value at stake — pilot scope vs. at scale (the CTO's value-lever frame)</h3>
+    <div class="lever">
+      <div class="name">1 · Working-capital release<small>DSO reduction</small></div>
+      <div class="scope"><div class="t">HVAC / CAM pilot</div><div class="v">$25–40M</div><small>1-day DSO improvement on pilot portfolio</small></div>
+      <div class="scale"><div class="t">Full BOE scope</div><div class="v">$300–350M</div><small>3-day DSO cut ≈ $333M released on $40.6B revenue base</small></div>
+    </div>
+    <div class="lever">
+      <div class="name">2 · Revenue-leakage recovery<small>billing accuracy</small></div>
+      <div class="scope"><div class="t">CAM pilot</div><div class="v">$5–10M</div><small>true-ups recovered before clients dispute</small></div>
+      <div class="scale"><div class="t">Full BOE scope</div><div class="v">$70–116M</div><small>0.3–0.5% accuracy gain on $23.2B BOE billing</small></div>
+    </div>
+    <div class="lever">
+      <div class="name">3 · Dispute &amp; analyst cost<small>FM / billing time</small></div>
+      <div class="scope"><div class="t">Pilot</div><div class="v">$1–2M</div><small>20–50% automation of re-bill handling</small></div>
+      <div class="scale"><div class="t">Scale</div><div class="v">$13–30M</div><small>aligned to the CTO's FM-time value model</small></div>
+    </div>
+
+    <div class="callout"><b>Anchor metrics from the 10-K (audited):</b>
+      <div class="bs"><span class="b">Receivables $8,284M (+18%)</span><span class="b">Allowance $125M</span><span class="b">Contract assets $565M</span><span class="b">DSO ≈ 74.5 days</span><span class="b">Op. cash flow $1,559M ↓</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================= UC1 · MENU 3 -->
+  <section class="panel" id="m3">
+    <div class="eyebrow">Menu 03 · UC1 Process</div>
+    <h1 class="title">End-to-end Order-to-Cash: where Oracle fits, where the agents fill the gap</h1>
+    <p class="lead">The Oracle Fusion fit-gap (Attachment B) gives [Client Company] strong out-of-the-box coverage across the O2C taxonomy. The agentic mesh fills the <b>judgment-heavy gaps</b> — anomaly root-cause, lease-based allocation, proactive client comms — exactly the steps the fit-gap flags for enhancement.</p>
+
+    <div class="legend">
+      <span><i style="background:rgba(23,232,143,.5)"></i> Oracle Fusion handles the fit</span>
+      <span><i style="background:rgba(130,118,255,.6)"></i> Agentic flow fills the gap</span>
+    </div>
+    <div class="journey">
+      <div class="jstep fit"><span class="badge">Oracle</span><div class="jh">A · Contract</div><div class="jt">Contract &amp; lease setup</div><div class="jp">Oracle Project Contracts / Lease Accounting</div></div>
+      <div class="jstep fit"><span class="badge">Oracle</span><div class="jh">B · Bill</div><div class="jt">Contractual billing</div><div class="jp">Oracle Receivables · Billing</div></div>
+      <div class="jstep gap"><span class="badge">Agent</span><div class="jh">C · Detect</div><div class="jt">CAM anomaly + root cause</div><div class="jp">CAM Anomaly Agent</div></div>
+      <div class="jstep gap"><span class="badge">Agent</span><div class="jh">D · Allocate</div><div class="jt">Tenant share by lease</div><div class="jp">Tenant Allocation Agent</div></div>
+      <div class="jstep gap"><span class="badge">Agent</span><div class="jh">E · Re-bill</div><div class="jt">True-up / credit invoice</div><div class="jp">Invoice Generation Agent</div></div>
+      <div class="jstep gap"><span class="badge">Agent</span><div class="jh">F · Explain</div><div class="jt">Client communication</div><div class="jp">Client Communication Agent</div></div>
+      <div class="jstep fit"><span class="badge">Oracle</span><div class="jh">G · Collect</div><div class="jt">Dunning &amp; collections</div><div class="jp">Oracle Advanced Collections + Payment Tracking Agent</div></div>
+      <div class="jstep fit"><span class="badge">Oracle</span><div class="jh">H · Apply</div><div class="jt">Cash application</div><div class="jp">Oracle Receivables + Cash Application Agent</div></div>
+    </div>
+
+    <div class="callout t"><b>The boundary rule in action:</b> steps that read/write the Oracle ledger (B, G, H) run as <b>Oracle Embedded AI / Oracle AI Studio</b> agents; the judgment steps (C–F) run on <b>[Systems Integrator] [AI Platform]</b> with model routing — keeping [Client Company] Oracle-native where it counts and model-agnostic where reasoning matters.</p></div>
+  </section>
+
+  <!-- ============================================================= UC1 · MENU 4 -->
+  <section class="panel" id="m4">
+    <div class="eyebrow">Menu 04 · UC1 Deep Dive</div>
+    <h1 class="title">How the six agents complete the flow — entry &amp; exit points</h1>
+    <p class="lead">Single-responsibility, event-driven (the CTO's selected archetype B). An event enters the queue, rules-based processing classifies it, the Auditor decides, and the Notifier / Actor agents execute or hand back.</p>
+
+    <div class="flow">
+      <div class="fcol"><div class="fbox q"><span class="ft">Event</span><span class="fs">CAM spike</span></div><div class="fbox q"><span class="ft">Event</span><span class="fs">Meter read</span></div><div class="fbox q"><span class="ft">Event</span><span class="fs">Work order</span></div></div>
+      <div class="farr">→</div>
+      <div class="fbox rule"><span class="ft">Rules-based</span><span class="fs">processing</span></div>
+      <div class="farr">→</div>
+      <div class="fbox aud"><span class="ft">CAM Anomaly Agent</span><span class="fs">auditor · root cause</span></div>
+      <div class="farr">→</div>
+      <div class="fcol">
+        <div class="fbox act"><span class="ft">Allocation → Invoice</span><span class="fs">actor</span></div>
+        <div class="fbox"><span class="ft">Client Comms</span><span class="fs">notifier</span></div>
+        <div class="fbox dl"><span class="ft">No action</span><span class="fs">dead-letter queue</span></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Entry &amp; exit, agent by agent</h3>
+    <ul class="clean">
+      <li><b>CAM Anomaly Agent</b> — <i>Entry:</i> billing/meter/work-order events. <i>Exit:</i> a flagged anomaly with root cause ($25k roof repair) → Tenant Allocation.</li>
+      <li><b>Tenant Allocation Agent</b> — <i>Entry:</i> flagged anomaly + lease terms. <i>Exit:</i> per-tenant share (20% → $5,000) → Invoice Generation.</li>
+      <li><b>Invoice Generation Agent</b> — <i>Entry:</i> allocation. <i>Exit:</i> posted true-up/credit invoice (CAM-1220-ABC) → Client Comms + Oracle Receivables.</li>
+      <li><b>Client Communication Agent</b> — <i>Entry:</i> posted invoice. <i>Exit:</i> personalised explanation email → tenant; close-loop to Payment Tracking.</li>
+      <li><b>Payment Tracking Agent</b> — <i>Entry:</i> invoice in Oracle. <i>Exit:</i> staged reminders; escalation if unpaid.</li>
+      <li><b>Cash Application Agent</b> — <i>Entry:</i> bank remittance. <i>Exit:</i> auto-matched cash; flow closed.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================= UC1 · MENU 5 -->
+  <section class="panel" id="m5">
+    <div class="eyebrow">Menu 05 · UC1 Architecture</div>
+    <h1 class="title">The layered architecture &amp; the [AI Platform] model-routing gateway</h1>
+    <p class="lead">Rendered to the page-10 "client-first, model-agnostic AI" reference stack. The decisive layer is the <b>[AI Platform] model-routing gateway</b>, which sends each agentic task to Claude, Gemini or OpenAI by lowest token cost for the required capability tier — the evolution of the CTO's "model-agnostic foundational modules."</p>
+
+    <div class="stack">
+      <div class="layer"><div class="lh"><span>Layer 04 · Experience</span></div><div class="row"><span class="chip">Oracle Fusion Workbench</span><span class="chip">[Systems Integrator] Copilot</span><span class="chip">Slack / Teams</span><span class="chip">Mobile alerts</span></div></div>
+      <div class="layer"><div class="lh"><span>Layer 03 · Domain agent mesh (UC1)</span></div><div class="row"><span class="chip am">CAM Anomaly</span><span class="chip tz">Tenant Allocation</span><span class="chip tz">Invoice Gen</span><span class="chip tz">Client Comms</span><span class="chip gr">Payment Tracking</span><span class="chip am">Cash Application</span></div></div>
+      <div class="layer"><div class="lh"><span>Layer 02 · [Agent Mesh Platform] runtime = [AI Platform] Fabric</span></div><div class="row"><span class="chip tz">Agentic Runtime</span><span class="chip tz">Polyglot AI (model router)</span><span class="chip tz">Knowledge AI</span><span class="chip tz">Document AI</span><span class="chip tz">Responsible AI</span></div></div>
+      <div class="layer"><div class="lh"><span>Layer 01 · [Client Company] data foundation</span></div><div class="row"><span class="chip">Oracle EDM (MDM)</span><span class="chip">GDP · Global Data Platform</span><span class="chip">Snowflake medallion</span><span class="chip">Ellis AI</span></div></div>
+      <div class="layer trust"><div class="lh"><span>Trust · governance</span><span>SEC · SOX · GDPR · SOC2</span></div><div class="row"><span class="chip am">Policy engine</span><span class="chip am">Human checkpoints</span><span class="chip am">Action log</span><span class="chip am">Board-attestable</span></div></div>
+    </div>
+
+    <h2 class="sec">[AI Platform] model-routing gateway — which task, which LLM, why</h2>
+    <table class="routing">
+      <thead><tr><th>Agentic task</th><th>Routed model</th><th>Routing rationale (token economics)</th></tr></thead>
+      <tbody>
+        <tr><td>Client explanation email (tone-sensitive)</td><td><span class="pill claude">Claude</span></td><td>Highest-quality NLG; client-facing copy where nuance &gt; cost</td></tr>
+        <tr><td>Cross-portfolio anomaly pattern analysis</td><td><span class="pill gemini">Gemini</span></td><td>Long-context, multimodal meter/work-order data at low cost</td></tr>
+        <tr><td>Allocation logic synthesis &amp; summaries</td><td><span class="pill openai">OpenAI</span></td><td>Fast structured reasoning, mid token cost</td></tr>
+        <tr><td>Ledger-native checks &amp; matching</td><td><span class="pill oracle">Oracle GenAI</span></td><td>Embedded, zero egress — cheapest inside Fusion</td></tr>
+        <tr><td>High-volume batch re-scoring</td><td><span class="pill llama">Llama</span></td><td>Self-hosted, lowest marginal cost at scale</td></tr>
+      </tbody>
+    </table>
+    <div class="callout t"><b>Optimisation principle:</b> the gateway never locks [Client Company] to one vendor — it benchmarks live token price × capability and routes each call to the cheapest model that clears the quality bar.</div>
+  </section>
+
+  <!-- ============================================================= UC1 · MENU 6 -->
+  <section class="panel" id="m6">
+    <div class="eyebrow">Menu 06 · UC1 Orchestration</div>
+    <h1 class="title">[AI Platform] flow-builder — orchestrating the Re-bill flow</h1>
+    <p class="lead">The [AI Platform] flow-builder composes single-responsibility agents through event routing and prompt chaining, coordinated by an orchestrator — the CTO's orchestration layer (modular composition · event routing · prompt chaining · orchestrator agent), made Oracle-native.</p>
+
+    <div class="flow">
+      <div class="fbox q"><span class="ft">Event Queue</span><span class="fs">billing events</span></div>
+      <div class="farr">→</div>
+      <div class="fbox rule"><span class="ft">Event Router</span><span class="fs">classify &amp; chain</span></div>
+      <div class="farr">→</div>
+      <div class="fbox aud"><span class="ft">Orchestrator</span><span class="fs">[AI Platform] flow-builder</span></div>
+      <div class="farr">→</div>
+      <div class="fcol">
+        <div class="fbox am"><span class="ft">CAM Anomaly</span><span class="fs">embedded</span></div>
+        <div class="fbox tz" style="background:rgba(130,118,255,.12);border-color:rgba(130,118,255,.4)"><span class="ft">Allocation → Invoice → Comms</span><span class="fs">[AI Platform] chain</span></div>
+        <div class="fbox"><span class="ft">Payment → Cash</span><span class="fs">Oracle</span></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Orchestration primitives</h3>
+    <div class="grid g3">
+      <div class="card"><h4>Modular composition</h4><p>Each agent is an independently deployable container — add or swap without touching the rest of the flow.</p></div>
+      <div class="card"><h4>Event routing</h4><p>Pub/sub event bus moves WO and billing events between agents; dead-letter queue captures no-action cases.</p></div>
+      <div class="card"><h4>Prompt chaining</h4><p>Anomaly → allocation → invoice → comms are chained with typed hand-offs and guardrails at every step.</p></div>
+      <div class="card"><h4>Run-time management</h4><p>Auto-scaling on Kubernetes during billing peaks; health and cost telemetry per agent.</p></div>
+      <div class="card"><h4>Guardrails</h4><p>"No markup above X%, no negative revenue" enforced before any invoice posts — the RFP control requirement.</p></div>
+      <div class="card"><h4>Human checkpoint</h4><p>Overbilling &gt; threshold routes to a senior billing manager with full supporting docs before release.</p></div>
+    </div>
+  </section>
+
+  <!-- ============================================================= UC1 · MENU 7 -->
+  <section class="panel" id="m7">
+    <div class="eyebrow">Menu 07 · UC1 Data Track</div>
+    <h1 class="title">Foundation: the data, made agent-ready</h1>
+    <p class="lead">Narrative slide 3, Layer 01 — "Data, made agent-ready." Re-bill AI is only as good as the lease, CAM and tenant data beneath it. [Systems Integrator] addresses the [Transformation Program] <b>Data pillar</b> using the EIP integration fabric and the Snowflake medallion platform from the [Systems Integrator] response.</p>
+
+    <h3 class="sub">Data the flow depends on</h3>
+    <div class="grid g3">
+      <div class="tile"><div class="big c">9.4M</div><div class="lbl">Contract Terms</div></div>
+      <div class="tile"><div class="big c">1.34M</div><div class="lbl">Customer master records</div></div>
+      <div class="tile"><div class="big c">568k</div><div class="lbl">Contract Lines</div></div>
+      <div class="tile"><div class="big c">99,583</div><div class="lbl">Contract headers</div></div>
+      <div class="tile"><div class="big c">11,440</div><div class="lbl">Rate sets</div></div>
+      <div class="tile"><div class="big c">119,090</div><div class="lbl">Open AR (2026)</div></div>
+    </div>
+
+    <h2 class="sec">How [Systems Integrator] makes it agent-ready</h2>
+    <ul class="clean">
+      <li><b>Master data — Oracle EDM:</b> per the RFP, if Oracle is selected, Oracle EDM is the MDM for customers, contracts, rate sets and properties — the golden source the agents read.</li>
+      <li><b>Integration — EIP Hub &amp; Spoke:</b> [Client Company]'s Enterprise Integration Platform (Globalscape, Kafka, Amazon MQ) moves lease, meter and work-order events into the mesh across ~600 interfaces, with canonical data structures.</li>
+      <li><b>Curation — Snowflake medallion on Azure:</b> Bronze → Silver → Gold → Platinum layers, dbt-transformed, Collibra-governed; the Platinum semantic layer feeds [AI Platform] Knowledge AI for retrieval.</li>
+      <li><b>Knowledge AI / RAG:</b> lease terms, CAM allocation rules and historical CAM patterns are vectorised so agents reason over [Client Company]'s own policy, not generic priors.</li>
+      <li><b>From 380k manual journals to a golden source:</b> replacing 130+ PeopleSoft Set IDs and 250+ Excel reports with one governed foundation is what makes autonomous re-billing trustworthy.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================= UC2 · MENU 8 -->
+  <section class="panel" id="m8">
+    <div class="eyebrow a">Menu 08 · UC2 Summary</div>
+    <h1 class="title">Compliance &amp; Credit-Risk AI — protecting the allowance and the P&amp;L</h1>
+    <p class="lead">Line of business: <b>Advisory Services collections + BOE order-to-cash</b>. This flow screens orders, billing and collections for anomaly, AML and credit-default risk — the engine that protects [Client Company]'s bad-debt line and its regulatory standing.</p>
+
+    <h2 class="sec">Why this is a Balance-Sheet and P&amp;L story</h2>
+    <p class="body">Schedule II of the 10-K shows the allowance for doubtful accounts charge <b>tripling from $26M to $73M</b> in a single year, with <b>$49M</b> written off and the ending allowance at <b>$125M</b>. Earlier, more accurate default prediction converts directly into a lower bad-debt expense (P&amp;L) and a healthier receivables book (Balance Sheet) — while AML screening avoids fines and reputational loss.</p>
+
+    <h3 class="sub">Value at stake — pilot scope vs. at scale</h3>
+    <div class="lever">
+      <div class="name">1 · Bad-debt expense reduction<small>early default prediction</small></div>
+      <div class="scope"><div class="t">Advisory pilot</div><div class="v">$4–8M</div><small>20% reduction on pilot book</small></div>
+      <div class="scale"><div class="t">Full O2C scope</div><div class="v">$15–36M</div><small>20–50% of the $73M FY25 bad-debt charge</small></div>
+    </div>
+    <div class="lever">
+      <div class="name">2 · Loss &amp; fraud prevention<small>AML + anomaly</small></div>
+      <div class="scope"><div class="t">Per event</div><div class="v">$1.5M</div><small>single deal rejected on 78/100 risk score</small></div>
+      <div class="scale"><div class="t">Annualised</div><div class="v">$10–25M</div><small>fines avoided + write-off reduction on $49M base</small></div>
+    </div>
+    <div class="lever">
+      <div class="name">3 · Collections efficiency<small>risk-based prioritisation</small></div>
+      <div class="scope"><div class="t">Pilot</div><div class="v">$2–4M</div><small>DSO &amp; analyst time</small></div>
+      <div class="scale"><div class="t">Scale</div><div class="v">$20–40M</div><small>working capital from faster, smarter dunning</small></div>
+    </div>
+
+    <div class="callout a"><b>Anchor metrics from the 10-K (audited):</b>
+      <div class="bs"><span class="b">Bad-debt $26M→$73M (2.8×)</span><span class="b">Write-offs $49M</span><span class="b">Allowance $125M</span><span class="b">Customers 1.34M</span><span class="b">Vendors 374,804</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================= UC2 · MENU 9 -->
+  <section class="panel" id="m9">
+    <div class="eyebrow a">Menu 09 · UC2 Process</div>
+    <h1 class="title">End-to-end compliance &amp; credit-risk: Oracle fit vs. agent gap</h1>
+    <p class="lead">Oracle Risk Management and Advanced Collections provide native screening and dunning; the [AI Platform] agents fill the <b>predictive and investigative gaps</b> — default probability, entity resolution, transaction tracing and SAR generation.</p>
+
+    <div class="legend">
+      <span><i style="background:rgba(23,232,143,.5)"></i> Oracle Fusion handles the fit</span>
+      <span><i style="background:rgba(130,118,255,.6)"></i> Agentic flow fills the gap</span>
+    </div>
+    <div class="journey">
+      <div class="jstep fit"><span class="badge">Oracle</span><div class="jh">A · Onboard</div><div class="jt">Counterparty setup</div><div class="jp">Oracle Customer / Supplier mgmt</div></div>
+      <div class="jstep fit"><span class="badge">Oracle</span><div class="jh">B · Screen</div><div class="jt">Real-time AML / OFAC</div><div class="jp">Oracle Risk Management (native)</div></div>
+      <div class="jstep gap"><span class="badge">Agent</span><div class="jh">C · Detect</div><div class="jt">Anomaly + entity match</div><div class="jp">Anomaly + Entity Match Agents</div></div>
+      <div class="jstep gap"><span class="badge">Agent</span><div class="jh">D · Predict</div><div class="jt">Default probability 85%</div><div class="jp">Predictive Default + Risk Scoring</div></div>
+      <div class="jstep gap"><span class="badge">Agent</span><div class="jh">E · Trace</div><div class="jt">Source of funds</div><div class="jp">Transaction Tracing Agent</div></div>
+      <div class="jstep gap"><span class="badge">Agent</span><div class="jh">F · Report</div><div class="jt">SAR filing</div><div class="jp">Reporting Agent</div></div>
+      <div class="jstep fit"><span class="badge">Oracle</span><div class="jh">G · Act</div><div class="jt">Collections &amp; limits</div><div class="jp">Oracle Advanced Collections + Payment Tracking</div></div>
+    </div>
+    <div class="callout t"><b>Boundary rule:</b> screening, collections and limit-setting (B, G) stay Oracle-native; prediction, entity resolution, tracing and SAR drafting (C–F) run on [AI Platform], which routes legal/regulatory reasoning to Claude and high-volume scoring to cheaper models.</div>
+  </section>
+
+  <!-- ============================================================= UC2 · MENU 10 -->
+  <section class="panel" id="m10">
+    <div class="eyebrow a">Menu 10 · UC2 Deep Dive</div>
+    <h1 class="title">How the ten agents complete the flow — entry &amp; exit points</h1>
+    <p class="lead">Event-driven, single-responsibility. A counterparty or transaction event is screened, scored, investigated and — if confirmed high-risk — reported, with humans on the SAR checkpoint.</p>
+    <div class="flow">
+      <div class="fcol"><div class="fbox q"><span class="ft">Event</span><span class="fs">new deal</span></div><div class="fbox q"><span class="ft">Event</span><span class="fs">commission</span></div><div class="fbox q"><span class="ft">Event</span><span class="fs">payment</span></div></div>
+      <div class="farr">→</div>
+      <div class="fbox rule"><span class="ft">Rules-based</span><span class="fs">processing</span></div>
+      <div class="farr">→</div>
+      <div class="fbox aud"><span class="ft">Risk Scoring Agent</span><span class="fs">auditor · 78/100</span></div>
+      <div class="farr">→</div>
+      <div class="fcol">
+        <div class="fbox act"><span class="ft">Trace → Report (SAR)</span><span class="fs">actor</span></div>
+        <div class="fbox"><span class="ft">Collections alert</span><span class="fs">notifier</span></div>
+        <div class="fbox dl"><span class="ft">Clear</span><span class="fs">dead-letter queue</span></div>
+      </div>
+    </div>
+    <h3 class="sub">Entry &amp; exit, agent by agent</h3>
+    <ul class="clean">
+      <li><b>Anomaly Agent</b> — <i>Entry:</i> order/billing streams. <i>Exit:</i> 40%-above-normal commission flag → Risk Scoring.</li>
+      <li><b>Real-time AML Screening / Pattern Recognition</b> (Oracle native) — continuous OFAC and fraud-pattern signals into the mesh.</li>
+      <li><b>AML + Entity Match Agents</b> — <i>Entry:</i> counterparty. <i>Exit:</i> 60% sanctions match → Risk Scoring.</li>
+      <li><b>Predictive Default Agent</b> — <i>Entry:</i> customer history. <i>Exit:</i> 85% default probability → credit limit / collections.</li>
+      <li><b>Risk Scoring Agent</b> — <i>Entry:</i> all signals. <i>Exit:</i> 78/100 composite → branch to Trace or Clear.</li>
+      <li><b>Transaction Tracing Agent</b> — <i>Entry:</i> high score. <i>Exit:</i> funding-source map (Cayman) → Reporting.</li>
+      <li><b>Reporting Agent</b> — <i>Entry:</i> confirmed case. <i>Exit:</i> SAR FIN-2026-12345 filed; audit trail closed.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================= UC2 · MENU 11 -->
+  <section class="panel" id="m11">
+    <div class="eyebrow a">Menu 11 · UC2 Architecture</div>
+    <h1 class="title">Layered architecture &amp; [AI Platform] model-routing gateway</h1>
+    <p class="lead">Same page-10 stack; UC2 leans harder on regulatory reasoning, so the gateway routes the heaviest legal calls to Claude and the high-volume daily re-scoring of 1.3M customers to the cheapest capable model.</p>
+    <div class="stack">
+      <div class="layer"><div class="lh"><span>Layer 04 · Experience</span></div><div class="row"><span class="chip">Oracle Fusion Workbench</span><span class="chip">Compliance dashboard ([Systems Integrator])</span><span class="chip">Slack / Teams</span><span class="chip">Mobile alerts</span></div></div>
+      <div class="layer"><div class="lh"><span>Layer 03 · Domain agent mesh (UC2)</span></div><div class="row"><span class="chip tz">Anomaly</span><span class="chip tz">AML</span><span class="chip tz">Entity Match</span><span class="chip tz">Predictive Default</span><span class="chip tz">Risk Scoring</span><span class="chip tz">Tracing</span><span class="chip tz">Reporting</span><span class="chip gr">Payment Tracking</span><span class="chip am">Real-time AML</span><span class="chip am">Pattern Recog.</span></div></div>
+      <div class="layer"><div class="lh"><span>Layer 02 · [Agent Mesh Platform] runtime = [AI Platform] Fabric</span></div><div class="row"><span class="chip tz">Agentic Runtime</span><span class="chip tz">Polyglot AI (router)</span><span class="chip tz">Knowledge AI</span><span class="chip tz">Responsible AI</span></div></div>
+      <div class="layer"><div class="lh"><span>Layer 01 · [Client Company] data foundation</span></div><div class="row"><span class="chip">Oracle EDM (MDM)</span><span class="chip">OFAC / Panama / PEP feeds</span><span class="chip">Credit bureaus (D&amp;B, Experian, Equifax)</span><span class="chip">Snowflake medallion</span></div></div>
+      <div class="layer trust"><div class="lh"><span>Trust · governance</span><span>FinCEN · OFAC · SOX · GDPR</span></div><div class="row"><span class="chip am">SoD analysis</span><span class="chip am">Human SAR checkpoint</span><span class="chip am">Immutable audit trail</span></div></div>
+    </div>
+    <h2 class="sec">Model-routing gateway — UC2 task map</h2>
+    <table class="routing">
+      <thead><tr><th>Agentic task</th><th>Routed model</th><th>Routing rationale</th></tr></thead>
+      <tbody>
+        <tr><td>Regulatory / legal review of flagged case</td><td><span class="pill claude">Claude</span></td><td>Strongest regulatory reasoning; defensible audit narrative</td></tr>
+        <tr><td>Lease / contract clause analysis</td><td><span class="pill claude">Claude</span></td><td>Long-document comprehension for unusual clauses</td></tr>
+        <tr><td>Cross-entity transaction pattern analysis</td><td><span class="pill gemini">Gemini</span></td><td>Large-context graph reasoning at lower cost</td></tr>
+        <tr><td>Plain-English risk summaries</td><td><span class="pill openai">OpenAI</span></td><td>Fast synthesis for analyst dashboards</td></tr>
+        <tr><td>Daily re-scoring · 1.34M customers</td><td><span class="pill llama">Llama</span></td><td>Self-hosted batch — lowest cost per million scores</td></tr>
+        <tr><td>Native OFAC screening</td><td><span class="pill oracle">Oracle GenAI</span></td><td>Embedded, real-time, zero egress</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============================================================= UC2 · MENU 12 -->
+  <section class="panel" id="m12">
+    <div class="eyebrow a">Menu 12 · UC2 Orchestration</div>
+    <h1 class="title">[AI Platform] flow-builder — orchestrating the Credit-Risk flow</h1>
+    <p class="lead">A screen-score-investigate-report pipeline composed in the flow-builder, with a hard human checkpoint before any SAR or deal rejection.</p>
+    <div class="flow">
+      <div class="fbox q"><span class="ft">Event Queue</span><span class="fs">deals · payments</span></div>
+      <div class="farr">→</div>
+      <div class="fbox rule"><span class="ft">Event Router</span><span class="fs">screen &amp; classify</span></div>
+      <div class="farr">→</div>
+      <div class="fbox aud"><span class="ft">Orchestrator</span><span class="fs">[AI Platform] flow-builder</span></div>
+      <div class="farr">→</div>
+      <div class="fcol">
+        <div class="fbox am"><span class="ft">Oracle Risk Mgmt</span><span class="fs">screen</span></div>
+        <div class="fbox tz" style="background:rgba(130,118,255,.12);border-color:rgba(130,118,255,.4)"><span class="ft">Score → Trace → SAR</span><span class="fs">[AI Platform] chain</span></div>
+        <div class="fbox"><span class="ft">Human checkpoint</span><span class="fs">file / reject</span></div>
+      </div>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h4>Event routing</h4><p>Every order, commission and payment is screened in real time; only scored exceptions enter the investigative chain.</p></div>
+      <div class="card"><h4>Prompt chaining</h4><p>Score → trace → report runs as a typed chain; each step writes evidence to an immutable log.</p></div>
+      <div class="card"><h4>Guardrails &amp; SoD</h4><p>Responsible-AI policy enforces segregation of duties and mandates human sign-off before a SAR is filed.</p></div>
+    </div>
+  </section>
+
+  <!-- ============================================================= UC2 · MENU 13 -->
+  <section class="panel" id="m13">
+    <div class="eyebrow a">Menu 13 · UC2 Data Track</div>
+    <h1 class="title">Foundation: the data, made agent-ready</h1>
+    <p class="lead">Credit-risk and AML agents are entirely data-bound. [Systems Integrator] delivers the Data pillar by federating internal masters with external risk feeds on the governed Snowflake foundation.</p>
+    <div class="grid g3">
+      <div class="tile"><div class="big a">1.34M</div><div class="lbl">Customer master</div></div>
+      <div class="tile"><div class="big a">374,804</div><div class="lbl">Vendor master</div></div>
+      <div class="tile"><div class="big a">10,000+</div><div class="lbl">Adverse-media sources</div></div>
+      <div class="tile"><div class="big a">3</div><div class="lbl">Credit bureaus normalised</div></div>
+      <div class="tile"><div class="big a">$125M</div><div class="lbl">Allowance under management</div></div>
+      <div class="tile"><div class="big a">Daily</div><div class="lbl">Risk-score refresh cadence</div></div>
+    </div>
+    <h2 class="sec">How [Systems Integrator] makes it agent-ready</h2>
+    <ul class="clean">
+      <li><b>Internal masters via Oracle EDM:</b> customer, vendor, property and broker masters as the golden source for scoring.</li>
+      <li><b>External feeds via EIP:</b> OFAC, Panama Papers, PEP databases and credit bureaus (D&amp;B, Experian, Equifax) ingested and normalised across the integration fabric.</li>
+      <li><b>Snowflake medallion + Collibra:</b> sanctioned, lineage-tracked datasets; the Gold/Platinum layers power the risk-scoring features and the ML retraining loop.</li>
+      <li><b>Knowledge AI / RAG:</b> regulatory guidelines, SAR templates and historical fraud cases vectorised so agents cite [Client Company]'s own playbook.</li>
+      <li><b>Responsible-AI governance:</b> every model decision is logged with the data lineage that an auditor can trace end to end.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================= UC3 · MENU 14 -->
+  <section class="panel" id="m14">
+    <div class="eyebrow t">Menu 14 · UC3 Summary</div>
+    <h1 class="title">Close Delay &amp; Misstatement AI — protecting the filing and the audit opinion</h1>
+    <p class="lead">Line of business: <b>Corporate &amp; Finance — Record-to-Report (group close &amp; consolidations)</b>. This flow predicts close delays and misstatements before they happen, across [Client Company]'s multi-entity global close.</p>
+    <h2 class="sec">Why this is a Balance-Sheet and P&amp;L story</h2>
+    <p class="body">[Client Company] posts <b>380,000+ manual journals a year</b> through <b>1,500+ people</b> across <b>130+ PeopleSoft Set IDs</b>, with no golden source of finance data. The 10-K also notes [Subsidiary B] and [Subsidiary A] were <b>excluded from 2025 ICFR scope</b> — a live control risk. A predictive close protects the SEC filing date, the clean audit opinion, and the integrity of every number on the face of the statements.</p>
+    <h3 class="sub">Value at stake — pilot scope vs. at scale</h3>
+    <div class="lever">
+      <div class="name">1 · Close-cycle time<small>FTE effort on manual JEs</small></div>
+      <div class="scope"><div class="t">EMEA pilot</div><div class="v">$3–6M</div><small>−3 days on pilot entities</small></div>
+      <div class="scale"><div class="t">Global close</div><div class="v">$25–45M</div><small>automation across 1,500+ preparers / 380k JEs</small></div>
+    </div>
+    <div class="lever">
+      <div class="name">2 · Misstatement avoidance<small>risk / restatement</small></div>
+      <div class="scope"><div class="t">Per event</div><div class="v">$1.8M</div><small>intercompany mismatch caught at 94% confidence</small></div>
+      <div class="scale"><div class="t">Enterprise</div><div class="v">Restatement risk avoided</div><small>clean opinion · investor confidence · cost of capital</small></div>
+    </div>
+    <div class="lever">
+      <div class="name">3 · Audit &amp; control cost<small>ICFR / SOX</small></div>
+      <div class="scope"><div class="t">Pilot</div><div class="v">$2–4M</div><small>focused QA on high-risk areas</small></div>
+      <div class="scale"><div class="t">Scale</div><div class="v">$10–20M</div><small>lower audit effort + remediation avoidance</small></div>
+    </div>
+    <div class="callout t"><b>Anchor metrics from the 10-K &amp; RFP:</b>
+      <div class="bs"><span class="b">380,000+ manual JEs / yr</span><span class="b">1,500+ preparers</span><span class="b">130+ PeopleSoft Set IDs</span><span class="b">[Subsidiary A] + [Subsidiary B] outside ICFR</span><span class="b">KPMG auditor</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================= UC3 · MENU 15 -->
+  <section class="panel" id="m15">
+    <div class="eyebrow t">Menu 15 · UC3 Process</div>
+    <h1 class="title">End-to-end close: Oracle fit vs. agent gap</h1>
+    <p class="lead">Oracle Close Management, EPM and Fusion AI Ops drive the mechanical close; the [AI Platform] agents add the <b>predictive layer</b> — forecasting which entity, which entry and which approver will break the timeline.</p>
+    <div class="legend">
+      <span><i style="background:rgba(23,232,143,.5)"></i> Oracle Fusion handles the fit</span>
+      <span><i style="background:rgba(130,118,255,.6)"></i> Agentic flow fills the gap</span>
+    </div>
+    <div class="journey">
+      <div class="jstep fit"><span class="badge">Oracle</span><div class="jh">A · Sub-ledger</div><div class="jt">Process &amp; close sub-ledgers</div><div class="jp">Oracle AP/AR/FA/Projects</div></div>
+      <div class="jstep gap"><span class="badge">Agent</span><div class="jh">B · Predict</div><div class="jt">Delay &amp; misstatement risk</div><div class="jp">Delay + Misstatement Agents</div></div>
+      <div class="jstep gap"><span class="badge">Agent</span><div class="jh">C · Intercompany</div><div class="jt">Mismatch prediction</div><div class="jp">Intercompany Prediction Agent</div></div>
+      <div class="jstep gap"><span class="badge">Agent</span><div class="jh">D · Bottleneck</div><div class="jt">Approver backlog</div><div class="jp">Workflow Bottleneck Agent</div></div>
+      <div class="jstep fit"><span class="badge">Oracle</span><div class="jh">E · Consolidate</div><div class="jt">Close GL &amp; consolidate</div><div class="jp">Oracle Close Mgmt + Task Automation Agent</div></div>
+      <div class="jstep gap"><span class="badge">Agent</span><div class="jh">F · Act</div><div class="jt">Action plan + escalation</div><div class="jp">Action Plan Generator</div></div>
+      <div class="jstep fit"><span class="badge">Oracle</span><div class="jh">G · Report</div><div class="jt">Statements &amp; SEC filing</div><div class="jp">Oracle Reporting + Report Generation Agent</div></div>
+    </div>
+    <div class="callout t"><b>Boundary rule:</b> ledger close, consolidation and statutory reporting (A, E, G) run on Oracle AI Studio / Embedded AI; the prediction and bottleneck intelligence (B–D, F) run on [AI Platform], routing legal/regulatory implications to Claude and plain-English plans to OpenAI.</div>
+  </section>
+
+  <!-- ============================================================= UC3 · MENU 16 -->
+  <section class="panel" id="m16">
+    <div class="eyebrow t">Menu 16 · UC3 Deep Dive</div>
+    <h1 class="title">How the ten agents complete the flow — entry &amp; exit points</h1>
+    <p class="lead">The close as an event stream: every sub-ledger posting and task update is scored for delay and misstatement risk, bottlenecks are surfaced, and an action plan is pushed before the timeline slips.</p>
+    <div class="flow">
+      <div class="fcol"><div class="fbox q"><span class="ft">Event</span><span class="fs">JE posted</span></div><div class="fbox q"><span class="ft">Event</span><span class="fs">task update</span></div><div class="fbox q"><span class="ft">Event</span><span class="fs">IC balance</span></div></div>
+      <div class="farr">→</div>
+      <div class="fbox rule"><span class="ft">Rules-based</span><span class="fs">processing</span></div>
+      <div class="farr">→</div>
+      <div class="fbox aud"><span class="ft">Bottleneck Agent</span><span class="fs">auditor · log bot</span></div>
+      <div class="farr">→</div>
+      <div class="fcol">
+        <div class="fbox act"><span class="ft">Resource + Action Plan</span><span class="fs">actor</span></div>
+        <div class="fbox"><span class="ft">Escalation alert</span><span class="fs">notifier</span></div>
+        <div class="fbox dl"><span class="ft">On track</span><span class="fs">dead-letter queue</span></div>
+      </div>
+    </div>
+    <h3 class="sub">Entry &amp; exit, agent by agent</h3>
+    <ul class="clean">
+      <li><b>Delay Prediction Agent</b> — <i>Entry:</i> close calendar + 24-month history. <i>Exit:</i> "Brazil 92% delay risk" → Action Plan.</li>
+      <li><b>Misstatement Prediction Agent</b> — <i>Entry:</i> sub-ledger postings. <i>Exit:</i> 87% error probability → focused QA.</li>
+      <li><b>Intercompany Prediction Agent</b> — <i>Entry:</i> IC balances. <i>Exit:</i> $1.8M mismatch, 94% confidence → resolution.</li>
+      <li><b>Workflow Bottleneck Agent</b> — <i>Entry:</i> task logs. <i>Exit:</i> approver backlog ([Approver Name] 2.3d) → Resource Optimization.</li>
+      <li><b>Resource Optimization Agent</b> — <i>Entry:</i> capacity + risk. <i>Exit:</i> staffing recommendation.</li>
+      <li><b>Action Plan Generator</b> — <i>Entry:</i> all predictions. <i>Exit:</i> plain-English plan + escalation to controller.</li>
+      <li><b>Close Task / Journal / Report agents</b> (Oracle) — execute the mechanical close, approvals and statements.</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================= UC3 · MENU 17 -->
+  <section class="panel" id="m17">
+    <div class="eyebrow t">Menu 17 · UC3 Architecture</div>
+    <h1 class="title">Layered architecture &amp; [AI Platform] model-routing gateway</h1>
+    <p class="lead">Page-10 stack again; the close flow pairs Oracle EPM + Fusion AI Ops (native predictive) with [AI Platform] agents, and routes the regulatory-implication reasoning to Claude.</p>
+    <div class="stack">
+      <div class="layer"><div class="lh"><span>Layer 04 · Experience</span></div><div class="row"><span class="chip">Oracle Fusion Workbench (AI Ops)</span><span class="chip">Close dashboard ([Systems Integrator])</span><span class="chip">Slack / Teams "Delay risk 92%"</span><span class="chip">Mobile alerts</span></div></div>
+      <div class="layer"><div class="lh"><span>Layer 03 · Domain agent mesh (UC3)</span></div><div class="row"><span class="chip tz">Delay</span><span class="chip tz">Misstatement</span><span class="chip tz">Intercompany</span><span class="chip tz">Bottleneck</span><span class="chip tz">Resource Opt.</span><span class="chip tz">Action Plan</span><span class="chip gr">Close Task</span><span class="chip gr">Journal Approval</span><span class="chip am">EPM Predictive</span><span class="chip am">Fusion AI Ops</span></div></div>
+      <div class="layer"><div class="lh"><span>Layer 02 · [Agent Mesh Platform] runtime = [AI Platform] Fabric</span></div><div class="row"><span class="chip tz">Agentic Runtime</span><span class="chip tz">Polyglot AI (router)</span><span class="chip tz">Predictive AI</span><span class="chip tz">Workflow Analytics</span></div></div>
+      <div class="layer"><div class="lh"><span>Layer 01 · [Client Company] data foundation</span></div><div class="row"><span class="chip">Oracle EDM (MDM)</span><span class="chip">24-month close history</span><span class="chip">Entity performance profiles</span><span class="chip">Snowflake medallion</span></div></div>
+      <div class="layer trust"><div class="lh"><span>Trust · governance</span><span>SEC · SOX · ICFR · KPMG</span></div><div class="row"><span class="chip am">ITGC / ITAC controls</span><span class="chip am">Human approval gates</span><span class="chip am">Audit-ready evidence</span></div></div>
+    </div>
+    <h2 class="sec">Model-routing gateway — UC3 task map</h2>
+    <table class="routing">
+      <thead><tr><th>Agentic task</th><th>Routed model</th><th>Routing rationale</th></tr></thead>
+      <tbody>
+        <tr><td>Regulatory / accounting-treatment implications</td><td><span class="pill claude">Claude</span></td><td>Technical accounting nuance for non-routine transactions</td></tr>
+        <tr><td>Cross-entity pattern analysis (24 months)</td><td><span class="pill gemini">Gemini</span></td><td>Long-context analysis of close history at low cost</td></tr>
+        <tr><td>Plain-English action plans</td><td><span class="pill openai">OpenAI</span></td><td>Fast, clear escalation copy for controllers</td></tr>
+        <tr><td>Native close prediction &amp; anomaly</td><td><span class="pill oracle">Oracle GenAI</span></td><td>Embedded in EPM / Fusion AI Ops — zero egress</td></tr>
+        <tr><td>Bulk journal risk-scoring (380k JEs)</td><td><span class="pill llama">Llama</span></td><td>Self-hosted batch at lowest marginal cost</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============================================================= UC3 · MENU 18 -->
+  <section class="panel" id="m18">
+    <div class="eyebrow t">Menu 18 · UC3 Orchestration</div>
+    <h1 class="title">[AI Platform] flow-builder — orchestrating the Close flow</h1>
+    <p class="lead">A predict-prioritise-act loop running continuously through the close window, with Oracle executing the mechanical steps and [AI Platform] supplying foresight.</p>
+    <div class="flow">
+      <div class="fbox q"><span class="ft">Event Queue</span><span class="fs">close events</span></div>
+      <div class="farr">→</div>
+      <div class="fbox rule"><span class="ft">Event Router</span><span class="fs">classify &amp; chain</span></div>
+      <div class="farr">→</div>
+      <div class="fbox aud"><span class="ft">Orchestrator</span><span class="fs">[AI Platform] flow-builder</span></div>
+      <div class="farr">→</div>
+      <div class="fcol">
+        <div class="fbox am"><span class="ft">Oracle EPM / AI Ops</span><span class="fs">execute</span></div>
+        <div class="fbox tz" style="background:rgba(130,118,255,.12);border-color:rgba(130,118,255,.4)"><span class="ft">Predict → Resource → Plan</span><span class="fs">[AI Platform] chain</span></div>
+        <div class="fbox"><span class="ft">Escalate to controller</span><span class="fs">notifier</span></div>
+      </div>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h4>Continuous loop</h4><p>The mesh runs every day of the close, not just at quarter-end — risk is surfaced while there is still time to act.</p></div>
+      <div class="card"><h4>Prompt chaining</h4><p>Predict → optimise resources → generate plan → escalate, with the auditor logging context and stakeholders.</p></div>
+      <div class="card"><h4>Human gates</h4><p>Every journal and consolidation step retains its Oracle approval control; agents advise, humans approve.</p></div>
+    </div>
+  </section>
+
+  <!-- ============================================================= UC3 · MENU 19 -->
+  <section class="panel" id="m19">
+    <div class="eyebrow t">Menu 19 · UC3 Data Track</div>
+    <h1 class="title">Foundation: the data, made agent-ready</h1>
+    <p class="lead">The close mesh learns from [Client Company]'s own history. [Systems Integrator] delivers the Data pillar by consolidating 130+ fragmented PeopleSoft sources into one governed, agent-ready foundation — the single biggest enabler of a predictive close.</p>
+    <div class="grid g3">
+      <div class="tile"><div class="big t">24 mo</div><div class="lbl">Close history (training)</div></div>
+      <div class="tile"><div class="big t">317M</div><div class="lbl">GL balance lines (2025)</div></div>
+      <div class="tile"><div class="big t">578M</div><div class="lbl">Open GL journal lines</div></div>
+      <div class="tile"><div class="big t">10,225</div><div class="lbl">GL accounts</div></div>
+      <div class="tile"><div class="big t">2,662</div><div class="lbl">Business units</div></div>
+      <div class="tile"><div class="big t">130+→1</div><div class="lbl">PeopleSoft Set IDs → golden source</div></div>
+    </div>
+    <h2 class="sec">How [Systems Integrator] makes it agent-ready</h2>
+    <ul class="clean">
+      <li><b>Oracle EDM as MDM:</b> one chart of accounts, entity and calendar master — ending the 130+ Set-ID fragmentation the RFP calls out.</li>
+      <li><b>EIP integration:</b> sub-ledger, intercompany and task-management events streamed into the mesh in real time across ~600 interfaces.</li>
+      <li><b>Snowflake medallion + Collibra:</b> 24 months of close data curated and lineage-tracked; the Gold/Platinum layers train the Delay, Misstatement and Intercompany predictive models.</li>
+      <li><b>Knowledge AI / RAG:</b> entity performance profiles, error patterns and approver histories (Brazil 8/12, [Approver Name] 2.3d, UK–Brazil 10/12) made queryable so agents reason on [Client Company]'s actual close behaviour.</li>
+      <li><b>Audit-ready by design:</b> every prediction carries its data lineage and evidence — exactly what KPMG and a former Big-4 CTO expect to see for ICFR.</li>
+    </ul>
+    <div class="foot">[Agent Mesh Platform] for [Client Company] · [Systems Integrator] [AI Platform] × Oracle Fusion Cloud · [Transformation Program] · prepared for the [Client Company] CTO. Figures cited from the [Client Company] FY2025 10-K, the SI ERP RFP and the [Systems Integrator] response; value-at-stake ranges are directional, framed in the value-lever method.</div>
+  </section>
+
+  </main>
+</div>
+
+<script>
+// ---- TOC navigation ----
+const links = document.querySelectorAll('.toc-link');
+const panels = document.querySelectorAll('.panel');
+links.forEach(l=>l.addEventListener('click',()=>{
+  const t=l.dataset.target;
+  links.forEach(x=>x.classList.remove('active'));
+  l.classList.add('active');
+  panels.forEach(p=>p.classList.toggle('active',p.id===t));
+  document.querySelector('main').scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+// ---- Agent mesh tabs (Menu 1) ----
+const tabs=document.querySelectorAll('#meshTabs .tab');
+tabs.forEach(tb=>tb.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  tb.classList.add('active');
+  document.querySelectorAll('.agent-panel').forEach(ap=>ap.classList.toggle('active',ap.id===tb.dataset.mesh));
+}));
+</script>
+</body>
+</html>
