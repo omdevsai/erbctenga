@@ -1,3 +1,7 @@
+# Claude Code / OpenWolf operational files
+.claude/
+.wolf/
+
 # Logs
 logs
 *.log
